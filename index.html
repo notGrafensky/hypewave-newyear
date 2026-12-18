@@ -7,7 +7,7 @@
   <meta name="description" content="Ваши три игры года. Отредактируйте постер и скачайте PNG.">
   <title>Мои игры года</title>
   <link rel="icon" href="assets/figma/4875-12917.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -21,11 +21,13 @@
       </form>
       <div id="loading" role="status"><span>Загружаем шаблон…</span><button id="retry" class="secondary-button" type="button" hidden>Повторить</button></div>
     </div>
-    <div class="actions">
-      <button id="download" class="primary-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Скачать PNG</span></button>
+    <div class="export-controls">
+      <div class="actions">
+        <button id="download" class="primary-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Скачать PNG</span></button>
+      </div>
+      <p class="notice" id="error" role="alert"></p>
+      <p class="sr-only" id="save-status" role="status" aria-live="polite"></p>
     </div>
-    <p class="notice" id="error" role="alert"></p>
-    <p class="sr-only" id="save-status" role="status" aria-live="polite"></p>
   </main>
   <section id="cover-tools" class="cover-tools" aria-labelledby="tools-title" hidden>
     <div class="tools-heading"><h2 id="tools-title">Обложка</h2><button id="close-tools" class="icon-button" aria-label="Закрыть настройки обложки" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>

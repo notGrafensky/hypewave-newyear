@@ -53,17 +53,28 @@ button, label, input, textarea { -webkit-tap-highlight-color: transparent; }
   white-space: nowrap;
   border: 0;
 }
-main { width: min(1540px, 100%); margin: 0 auto; padding: 28px 28px 32px; }
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(100px, 1fr) auto minmax(100px, 1fr);
+  min-height: 100svh;
+  width: min(1540px, 100%);
+  margin: 0 auto;
+  padding: 0 28px;
+}
 .poster {
   --u: 1px;
+  grid-row: 2;
   position: relative;
+  min-width: 0;
   width: 100%;
-  max-width: calc((100svh - 148px) * 1.56);
+  max-width: max(240px, calc((100svh - 200px) * 1.56));
   margin: 0 auto;
   aspect-ratio: 2106 / 1350;
   background: var(--page);
   box-shadow: 0 20px 60px #0008, 0 4px 16px #0005;
 }
+.export-controls { grid-row: 3; align-self: start; padding-bottom: 28px; }
 canvas { display: block; width: 100%; height: 100%; }
 .poster-controls { position: absolute; inset: 0; }
 .name-target {
@@ -207,8 +218,8 @@ select { display: block; width: 100%; margin-top: 8px; padding: 10px; min-height
 input[type=range] { width: 100%; display: block; height: 28px; margin: 6px 0 0; accent-color: #ddd; }
 .cover-tools .text-button { margin-top: 12px; }
 @media (max-width: 740px) {
-  main { padding: 24px 12px; }
-  .poster { max-width: none; }
+  main { padding: 0 12px; }
+  .export-controls { padding-bottom: 24px; }
   .name-target .inline-input:focus { min-height: 44px; font-family: Arial, sans-serif; font-size: 16px; }
   .game-title:focus { width: max(100%, 150px); z-index: 5; font-family: Arial, sans-serif; font-weight: 400; font-size: 16px; line-height: 1.2; text-transform: none; }
   .game-target:last-child .game-title:focus { right: 0; left: auto; }

@@ -218,10 +218,11 @@ Canvas text uses alphabetic baselines and Russian-locale uppercase. The entire h
 
 The static HTML/CSS/JavaScript application has no framework or build step. Application layout is responsive; exported poster dimensions are not. There is no side form, visible application header or navigation.
 
-- Main is centered with width `min(1540px, 100%)` and padding `28px 28px 32px`.
-- The poster appears directly below page padding, with no introductory instruction. Aspect ratio is `2106 / 1350`, full available width and desktop maximum width `calc((100svh - 148px) * 1.56)`.
-- A single download button is horizontally centered 24px below the poster. No clear action or reset dialog remains.
-- At 740px and below, main padding becomes `24px 12px` and the poster's height-derived maximum width is removed. Cover controls remain centered and adapt to each cover's available width and height.
+- Main is a viewport-height grid: width `min(1540px, 100%)`, minimum height `100svh`, horizontal padding28px, one `minmax(0, 1fr)` column.
+- Equal outer rows `minmax(100px, 1fr)` surround the poster in row2, centering the poster itself on both viewport axes, rather than centering the poster/button stack.
+- Poster aspect ratio is `2106 / 1350`, width100%, min-width0 and maximum width `max(240px, calc((100svh - 200px) * 1.56))`. The floor preserves usability in very short windows, where scrolling is permitted.
+- The export footer occupies row3, aligned to its start, with a centered download button24px below the poster and padding-bottom28px. No clear action or reset dialog remains.
+- At740px and below, horizontal page padding is12px and footer padding-bottom24px. Height-derived sizing remains active in landscape. Cover controls remain centered and adaptive.
 - Focused mobile game fields may expand to `max(100%, 150px)` at z-index 5; the last card expands inward. All inline fields retain a 44px minimum interaction height.
 
 ### Shared poster geometry
