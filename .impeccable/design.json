@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T00:00:00Z",
+  "title": "Design System: Игры года",
+  "extensions": {
+    "colorMeta": {
+      "page": {"role":"neutral","displayName":"Page Charcoal","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]},
+      "text": {"role":"neutral","displayName":"Text","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]},
+      "muted": {"role":"neutral","displayName":"Muted","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]},
+      "line": {"role":"neutral","displayName":"Line","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]},
+      "frame": {"role":"neutral","displayName":"Poster Frame","tonalRamp":["oklch(15% 0.005 90)","oklch(26% 0.01 90)","oklch(37% 0.015 90)","oklch(49% 0.025 90)","oklch(60% 0.025 90)","oklch(72% 0.02 90)","oklch(84% 0.015 90)","oklch(95% 0.01 90)"]},
+      "white": {"role":"neutral","displayName":"White","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]},
+      "action": {"role":"primary","displayName":"Action Light","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]},
+      "action-hover": {"role":"primary","displayName":"Action Hover","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]},
+      "panel": {"role":"neutral","displayName":"Panel","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]},
+      "secondary-hover": {"role":"neutral","displayName":"Secondary Hover","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]},
+      "icon-surface": {"role":"neutral","displayName":"Icon Surface","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]},
+      "icon-border": {"role":"neutral","displayName":"Icon Border","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]},
+      "icon-hover": {"role":"neutral","displayName":"Icon Hover","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]},
+      "selection": {"role":"neutral","displayName":"Selection","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]},
+      "shadow": {"role":"neutral","displayName":"Translucent Shadow","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]},
+      "backdrop": {"role":"neutral","displayName":"Modal Backdrop","tonalRamp":["oklch(15% 0 0)","oklch(26% 0 0)","oklch(37% 0 0)","oklch(49% 0 0)","oklch(60% 0 0)","oklch(72% 0 0)","oklch(84% 0 0)","oklch(95% 0 0)"]}
+    },
+    "typographyMeta": {
+      "display":{"displayName":"Poster Name","purpose":"Supplied heavy OTF; uppercase, nominal145px. Fits width2026px and full inkheight108px. Bottom-anchored: baseline=220-actualBoundingBoxDescent, preserving20px to cards at240 for every name. Measured top/height/size also position HTML input."},
+      "poster-kicker":{"displayName":"Poster Kicker","purpose":"Supplied heavy OTF, nominal55px, width-only fit1900px. Ink bottom follows name ink top minus10px; caption and name move as one bottom-anchored group. Helper header(text,x,bottom,maxWidth,size,maxHeight=Infinity)."},
+      "poster-title":{"displayName":"Game Title","purpose":"Supplied Gilroy; fixed 60px size, 60px line step and 1.2px tracking. First-line capbox 42px; wraps at words or Unicode code points without shrinking or ellipsis. Wrapping subtracts terminal 1.2px tracking from Canvas advance width to match Figma. Browser-verified reference title boxes 42/102/162px and covers 885/825/765px. Input retained up to 80 characters."},
+      "title":{"displayName":"Panel Heading","purpose":"Crop-panel and reset-dialog headings."},
+      "body":{"displayName":"Body","purpose":"Reserved utility body-copy scale; no persistent introductory paragraph."},
+      "label":{"displayName":"Label","purpose":"Contextual crop labels; no introductory instruction."},
+      "notice":{"displayName":"Notice","purpose":"Shared visible errors below the actions."},
+      "helper":{"displayName":"Helper","purpose":"Reserved helper-text scale; supplied fonts remain in poster artwork."},
+      "button":{"displayName":"Action Label","purpose":"Download and template-retry actions."}
+    },
+    "shadows": [
+      {"name":"cover-tools","value":"0 8px 26px #0006","purpose":"Contextual crop panel."},
+      {"name":"poster-preview","value":"0 20px 60px #0008, 0 4px 16px #0005","purpose":"CSS-only poster separation from page background, absent from exported PNG."}
+    ],
+    "motion": [
+      {"name":"button-background","value":"background .15s ease","purpose":"Primary and secondary buttons; all transitions disabled by prefers-reduced-motion: reduce."}
+    ],
+    "breakpoints": [
+      {"name":"mobile-max","value":"740px"}
+    ]
+  },
+  "components": [
+    {
+      "name":"Primary Button","kind":"button","refersTo":"button-primary",
+      "description":"Single centered download action, pill shape. Export unavailable during initialization, pending uploads and export.",
+      "html":"<button class=\"ds-primary\" type=\"button\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"/></svg><span>Скачать PNG</span></button>",
+      "css":".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;min-width:180px;padding:14px 28px;border:1px solid #eee;border-radius:999px;background:#eee;color:var(--page,#1e1e1e);font:600 14px Arial,Helvetica,sans-serif;cursor:pointer;transition:background .15s ease}.ds-primary:hover:not(:disabled){background:#ccc}.ds-primary:focus-visible{outline:2px solid #fff;outline-offset:4px}.ds-primary:disabled{opacity:.45;cursor:wait}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
+    },
+    {
+      "name":"Secondary Button","kind":"button","refersTo":"button-secondary",
+      "description":"Neutral outlined action for template-load retry.",
+      "html":"<button class=\"ds-secondary\" type=\"button\">Повторить</button>",
+      "css":".ds-secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:12px 22px;border:1px solid var(--line,#626262);border-radius:5px;background:transparent;color:#eee;font:600 14px Arial,Helvetica,sans-serif;cursor:pointer;transition:background .15s ease}.ds-secondary:hover{background:#383838}.ds-secondary:focus-visible{outline:2px solid #fff;outline-offset:4px}.ds-secondary:disabled{opacity:.45;cursor:wait}@media(prefers-reduced-motion:reduce){.ds-secondary{transition:none}}"
+    },
+    {
+      "name":"Text Action","kind":"button","refersTo":"button-text",
+      "description":"Remove individual cover from contextual tools; muted underlined action. No global clear control.",
+      "html":"<button class=\"ds-text\" type=\"button\">Убрать обложку</button>",
+      "css":".ds-text{background:transparent;border:0;color:var(--muted,#b8b8b8);font:400 13px Arial,Helvetica,sans-serif;padding:12px 4px;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.ds-text:hover{color:#fff}.ds-text:focus-visible{outline:2px solid #fff;outline-offset:4px}.ds-text:disabled{opacity:.45;cursor:wait}"
+    },
+    {
+      "name":"Inline Name Field","kind":"input","refersTo":"input-inline",
+      "description":"Transparent name input over canvas text; focused editing becomes opaque. Preview text represents the underlying canvas.",
+      "html":"<label class=\"ds-name\"><span class=\"ds-name-label\">Ваше имя или ник</span><span class=\"ds-name-art\" aria-hidden=\"true\">ИМЯ ЧЕЛОВЕКА</span><input class=\"ds-name-input\" maxlength=\"48\" autocomplete=\"nickname\" placeholder=\"Имя человека\" spellcheck=\"false\"></label>",
+      "css":".ds-name{display:block;position:relative;width:100%;height:72px;background:var(--page,#1e1e1e)}.ds-name-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ds-name-art{position:absolute;inset:0;color:#fff;font:900 48px Druk,sans-serif}.ds-name-input{position:absolute;inset:0;width:100%;height:100%;min-height:44px;margin:0;padding:0;border:1px solid transparent;border-radius:2px;background:transparent;color:transparent;caret-color:transparent;font:900 48px Druk,sans-serif;text-transform:uppercase;cursor:text}.ds-name-input::placeholder{color:transparent}.ds-name-input:hover{border-color:#ffffff8c}.ds-name-input:focus{outline:2px solid #fff;outline-offset:2px;background:var(--page,#1e1e1e);color:#fff;caret-color:#fff}.ds-name-input:focus::placeholder{color:var(--muted,#b8b8b8)}@media(max-width:740px){.ds-name-input:focus{font:400 16px Arial,sans-serif}}"
+    },
+    {
+      "name":"Inline Game Title","kind":"input","refersTo":"input-title-focus",
+      "description":"Textarea over canvas title, readable on focus; canvas wraps at fixed Gilroy size and reduces cover height.",
+      "html":"<label class=\"ds-title\"><span class=\"ds-title-label\">Название игры</span><span class=\"ds-title-art\" aria-hidden=\"true\">НАЗВАНИЕ ИГРЫ</span><textarea class=\"ds-title-input\" maxlength=\"80\" rows=\"1\" placeholder=\"Название игры\" spellcheck=\"false\"></textarea></label>",
+      "css":".ds-title{display:block;position:relative;width:100%;height:60px;background:var(--frame,#f3f0e6)}.ds-title-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ds-title-art{position:absolute;inset:0;color:#1e1e1e;font:900 32px/1 Gilroy,sans-serif;letter-spacing:.02em}.ds-title-input{position:absolute;inset:0;width:100%;height:100%;min-height:44px;margin:0;padding:0;border:1px solid transparent;border-radius:2px;background:transparent;color:transparent;caret-color:transparent;resize:none;overflow:hidden;cursor:text}.ds-title-input::placeholder{color:transparent}.ds-title-input:hover{border-color:#1e1e1e80}.ds-title-input:focus{outline:2px solid #1e1e1e;outline-offset:2px;background:var(--frame,#f3f0e6);color:#1e1e1e;caret-color:#1e1e1e;font:900 32px/1 Gilroy,sans-serif;letter-spacing:.02em;padding:2px;overflow-y:auto;text-transform:uppercase}.ds-title-input:focus::placeholder{color:#5b5b5b}@media(max-width:740px){.ds-title-input:focus{font:400 16px/1.2 Arial,sans-serif;text-transform:none}}"
+    },
+    {
+      "name":"Cover Add or Replace","kind":"custom","refersTo":"cover-add",
+      "description":"Plus and settings form one centered vertical stack, settings above plus. A lone plus is centered by itself. Equal desktop108px hit areas,96px backings,66px glyphs. Both adapt equally to small covers; controls never exported.",
+      "html":"<label class=\"ds-upload\" title=\"Добавить обложку\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg><input type=\"file\" accept=\"image/jpeg,image/png,image/webp\" aria-label=\"Добавить обложку игры 1\"></label>",
+      "css":".ds-upload{position:relative;display:grid;place-items:center;width:108px;height:108px;overflow:hidden;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}.ds-upload::before{content:\"\";position:absolute;inset:6px;border:1px solid #ffffff80;border-radius:50%;background:#1e1e1ee6}.ds-upload svg{position:relative;width:66px;height:66px;fill:none;stroke:currentColor;stroke-width:1.8}.ds-upload:hover::before{background:#454545}.ds-upload:focus-within{outline:2px solid #fff;outline-offset:3px}.ds-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.ds-upload.ds-loading svg{opacity:.35}"
+    },
+    {
+      "name":"Cover Options Trigger","kind":"button",
+      "description":"Ellipsis above plus in a jointly centered vertical stack, visible only with uploaded cover. Same dimensions as plus: desktop108px hit area,96px backing,66px glyph viewport. Both scale down equally to fit short covers.",
+      "html":"<button class=\"ds-options\" type=\"button\" aria-label=\"Настройки обложки игры 1\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"5\" cy=\"12\" r=\"1\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/></svg></button>",
+      "css":".ds-options{position:relative;display:grid;place-items:center;width:108px;height:108px;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}.ds-options::before{content:\"\";position:absolute;inset:6px;border:1px solid #ffffff80;border-radius:50%;background:#1e1e1ee6}.ds-options svg{position:relative;width:66px;height:66px;fill:currentColor;stroke:none}.ds-options:hover::before{background:#454545}.ds-options:focus-visible{outline:2px solid #fff;outline-offset:4px}.ds-options:disabled{opacity:.45;cursor:wait}"
+    },
+    {
+      "name":"Contextual Cover Tools","kind":"custom","refersTo":"cover-tools",
+      "description":"Floating panel with fit select, two crop ranges and removal. Close button has no circular backing. Preview omits runtime positioning; production clamps panel within viewport.",
+      "html":"<section class=\"ds-tools\" aria-labelledby=\"ds-tools-title\"><div class=\"ds-tools-heading\"><h2 id=\"ds-tools-title\">Обложка игры 1</h2><button class=\"ds-tools-close\" type=\"button\" aria-label=\"Закрыть настройки обложки\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\"/></svg></button></div><label>Масштабирование<select><option>Заполнить карточку</option><option>Показать целиком</option></select></label><label>По горизонтали<input type=\"range\" min=\"0\" max=\"100\" value=\"50\"></label><label>По вертикали<input type=\"range\" min=\"0\" max=\"100\" value=\"50\"></label><button class=\"ds-tools-remove\" type=\"button\">Убрать обложку</button></section>",
+      "css":".ds-tools{width:min(280px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow-y:auto;padding:16px 20px;background:#282828;color:var(--text,#f3f3f3);border:1px solid var(--line,#626262);border-radius:8px;box-shadow:0 8px 26px #0006;font-family:Arial,Helvetica,sans-serif}.ds-tools-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.ds-tools h2{font-size:16px;margin:0}.ds-tools-close{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#fff;cursor:pointer}.ds-tools-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}.ds-tools label{display:block;margin-top:16px;font-size:13px;line-height:1.5}.ds-tools select{display:block;width:100%;margin-top:8px;padding:10px;min-height:44px;color:#eee;background:var(--page,#1e1e1e);border:1px solid var(--line,#626262);border-radius:4px;font:400 13px Arial,Helvetica,sans-serif}.ds-tools input[type=range]{width:100%;display:block;height:28px;margin:6px 0 0;accent-color:#ddd}.ds-tools-remove{color:var(--muted,#b8b8b8);background:transparent;border:0;padding:12px 4px;min-height:44px;font:400 13px Arial,Helvetica,sans-serif;text-decoration:underline;text-underline-offset:4px;margin-top:12px;cursor:pointer}.ds-tools-remove:hover{color:#fff}.ds-tools button:focus-visible,.ds-tools select:focus-visible,.ds-tools input:focus-visible{outline:2px solid #fff;outline-offset:4px}"
+    },
+    {
+      "name":"Poster Card Geometry","kind":"card","refersTo":"poster-card",
+      "description":"Scaled geometry demonstration, not replacement artwork: fixed 654×969 card, padding 15px/13px, gap 12px, flexible cover and 42px first-line title capbox. Each additional title line adds 60px and removes 60px from cover.",
+      "html":"<div class=\"ds-card\"><div class=\"ds-card-cover\"></div><div class=\"ds-card-title\">НАЗВАНИЕ ИГРЫ</div></div>",
+      "css":".ds-card{display:flex;flex-direction:column;gap:6px;width:327px;height:484.5px;padding:7.5px 6.5px;background:var(--frame,#f3f0e6);border-radius:9px}.ds-card-cover{flex:1;min-height:0;background:var(--page,#1e1e1e);border-radius:6.375px}.ds-card-title{flex:0 0 21px;color:#1e1e1e;font:900 30px/30px Gilroy,sans-serif;letter-spacing:.6px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "",
+    "overview":"The poster itself is the editor: HTML fields and cover actions overlay a fixed2106×1350 canvas based on Figma4875:12865. The surrounding page reuses assets/background.png in a fixed, centered cover layer with a50% charcoal scrim. This responsive background never enters exported PNG.\n\nEqual cover buttons form a jointly centered vertical stack, settings above plus; a lone plus is centered by itself. Original poster fonts, wrapped titles and warm frames remain unchanged. Crop settings appear only in a contextual panel.",
+    "keyCharacteristics":["Responsive original blue background artwork with a neutral 50% charcoal scrim; fallback/control color #1e1e1e.","Heavy supplied display fonts inside the original poster artwork.","Fixed-height cards with wrapped titles and flexible cover height.","Inline editing and persistent cover-add/replace actions.","Local images and immediate visual feedback."],
+    "rules":[{"name":"The Font Ownership Rule","body":"Keep the supplied heavy OTF on poster headings and Gilroy on game titles; do not substitute system fonts in exported artwork.","section":"typography"}],
+    "dos":["**Do** preserve the pinned frame's original canvas dimensions and fixed three-card geometry.","**Do** wrap game titles at fixed size and reduce cover height using the shared layout formula.","**Do** keep cover plus controls visible for both add and replace.","**Do** use the supplied local fonts for their assigned poster roles.","**Do** reuse the original background and logo assets with their recorded provenance.","**Do** preserve accessible labels, keyboard focus, textual errors and reduced-motion behavior."],
+    "donts":["**Don't** reflow the exported poster when the application viewport changes.","**Don't** shrink or ellipsize game titles instead of wrapping.","**Don't** include HTML editing controls in PNG export.","**Don't** replace original artwork with approximate gradients or recreated logos.","**Don't** treat local drafts or uploaded covers as a shared online catalog.","**Don't** introduce invented hover, motion or selection states as if they were implemented."]
+  }
+}

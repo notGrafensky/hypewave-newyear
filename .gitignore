@@ -1,0 +1,22 @@
+# Local design-tool runtime and screenshots may contain user-uploaded images.
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/build/
+.impeccable/reference/
+.impeccable/config.local.json
+.figwright/
+
+# Only the exported logo is needed by the running site.
+assets/figma/*
+!assets/figma/4875-12917.png
+
+# Local tooling, credentials and operating-system files.
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
