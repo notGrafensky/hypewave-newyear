@@ -1,7 +1,8 @@
-// Same pinned canvas geometry as the original editor; this route has no overlay.
+// Pinned poster geometry; the search form stays outside the exported canvas.
 export const geometry = {
   width: 2106, height: 1350,
   cards: { x: 40, y: 240, width: 654, height: 969, gap: 24, px: 13, py: 15, innerGap: 12 },
+  logo: { y: 1235, width: 69.28, height: 84.23 },
   title: { size: 60, lineHeight: 60, capHeight: 42, tracking: 1.2 }
 };
 
@@ -60,8 +61,8 @@ export function wrapTitle(title, measure) {
 export async function createPoster(canvas) {
   const ctx = canvas.getContext("2d");
   const [background, logo] = await Promise.all([
-    loadImage(new URL("../assets/background.png", import.meta.url).href),
-    loadImage(new URL("../assets/figma/4875-12917.png", import.meta.url).href),
+    loadImage(new URL("./assets/background.png", import.meta.url).href),
+    loadImage(new URL("./assets/figma/4875-12917.png", import.meta.url).href),
     document.fonts.load("900 145px Druk"),
     document.fonts.load("900 60px Gilroy")
   ]);
@@ -132,7 +133,8 @@ export async function createPoster(canvas) {
       layout.lines.forEach((line, n) => ctx.fillText(line, innerX, titleTop + ascent + n * geometry.title.lineHeight));
     });
     ctx.letterSpacing = "0px";
-    ctx.drawImage(logo, 1981, 1235, 69.28, 84.23);
+    const mark = geometry.logo;
+    ctx.drawImage(logo, (geometry.width - mark.width) / 2, mark.y, mark.width, mark.height);
     canvas.setAttribute("aria-label", `Игры года от ${state.name.trim() || "имя человека"}: ${state.games.map((game, i) => `${i + 1}. ${game?.name || "Игра не выбрана"}${images[i] ? "" : ", без обложки"}`).join("; ")}`);
   };
 }

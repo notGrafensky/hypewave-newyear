@@ -1,12 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { geometry, headerScale, captionAnchor, wrapTitle } from "./poster.mjs";
+import { geometry, headerScale, captionAnchor, wrapTitle } from "../poster.mjs";
 
 test("poster preserves intrinsic size and fixed card geometry", () => {
   assert.equal(geometry.width, 2106);
   assert.equal(geometry.height, 1350);
   assert.equal(geometry.cards.width, 654);
   assert.equal(geometry.cards.height, 969);
+});
+
+test("logo stays bottom-aligned and centered without resizing", () => {
+  const mark = geometry.logo;
+  assert.equal((geometry.width - mark.width) / 2 + mark.width / 2, 1053);
+  assert.deepEqual(mark, { y: 1235, width: 69.28, height: 84.23 });
 });
 
 test("title wrapping preserves fixed text size and reduces cover height", () => {

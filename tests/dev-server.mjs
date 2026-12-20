@@ -35,7 +35,7 @@ createServer(async (request, response) => {
       response.writeHead(404).end(); return;
     }
     let bytes = await readFile(file);
-    if (file === resolve(root, "v2/app.js")) {
+    if (file === resolve(root, "app.js")) {
       bytes = Buffer.from(bytes.toString().replace(`const API = "${upstream}"`, 'const API = "/__games"'));
     }
     response.writeHead(200, {
@@ -43,8 +43,9 @@ createServer(async (request, response) => {
       "Cache-Control": "no-store"
     });
     response.end(bytes);
-  } catch {
-    if (!response.headersSent) response.writeHead(502);
-    response.end("Local preview unavailable");
+  } catch (issue) {
+    const missing = issue.code === "ENOENT" || issue.code === "EISDIR";
+    if (!response.headersSent) response.writeHead(missing ? 404 : 502);
+    response.end(missing ? "Not found" : "Local preview unavailable");
   }
-}).listen(8081, "127.0.0.1", () => console.log("Preview: http://127.0.0.1:8081/v2/"));
+}).listen(8081, "127.0.0.1", () => console.log("Preview: http://127.0.0.1:8081/"));

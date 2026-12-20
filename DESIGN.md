@@ -1,6 +1,6 @@
 ---
 name: "Игры года"
-description: "Local inline three-game poster editor based on the user's pinned Figma template."
+description: "Search-driven three-game poster editor based on the user's pinned Figma template."
 colors:
   page: "#1e1e1e"
   text: "#f3f3f3"
@@ -153,7 +153,17 @@ components:
 
 # Design System: Игры года
 
-## Overview
+## Current released surface
+
+The search editor is now the sole implementation at `/`, using `index.html`,
+`app.js`, `styles.css` and `poster.mjs`. `/v2/` only redirects to the root.
+The manual inline editor has been removed from the deployed source files.
+The authoritative current UI specification is **Current search editor: `/`**
+below; the earlier inline specifications are historical design context only,
+not an alternate available application. No typography or palette change is
+introduced by promoting the route.
+
+## Historical inline editor overview (no longer shipped)
 
 The implemented system makes the poster itself the editor: transparent HTML fields and cover actions sit over a fixed-resolution canvas. The page extends the original blue background artwork to the viewport, with a neutral dark scrim. Visual authority remains the user's Figma frame `4875:12865`, «ИТОГ ГОДА ВЫБОР ЧЕЛОВЕКА», with an original canvas of 2106 × 1350.
 
@@ -246,7 +256,7 @@ All coordinates below are canvas pixels, not unscaled application CSS offsets:
 | Covers | x = card x + 13, y = 255; width 628, flexible height |
 | Cover/title gap | 12 |
 | Title box | height = `42 + (line count - 1) × 60`; width 628 |
-| White logo | `(1981, 1235)`, 69.28 × 84.23 |
+| White logo | Horizontally centered: x = `(2106 − 69.28) / 2 = 1018.36`, y = 1235; unchanged 69.28 × 84.23 |
 
 | Title lines | Title-box height | Cover height |
 | --- | --- | --- |
@@ -326,11 +336,12 @@ The fixed-resolution canvas is the signature surface. A loading layer covers it 
 - **Don't** treat local drafts or uploaded covers as a shared online catalog.
 - **Don't** introduce invented hover, motion or selection states as if they were implemented.
 
-## Separate search prototype: `/v2/`
+## Current search editor: `/`
 
-The original inline editor above remains unchanged. This route reuses its
-artwork, typography, palette and canvas geometry; it changes only the content
-entry workflow. No replacement design system or new shipping raster is introduced.
+The search editor replaces the original inline editor on the main route.
+It reuses the established artwork, typography, palette and canvas geometry.
+Old UI controls and their implementation are no longer shipped. No replacement
+design system or new shipping raster is introduced. `/v2/` is redirect-only.
 
 - Four visible fields precede the poster: a full-width name field and three
   game-search fields in a desktop row. At 700px and below the game fields stack.
@@ -350,6 +361,9 @@ entry workflow. No replacement design system or new shipping raster is introduce
 - Selection automatically fills that title and a centered `cover` image. There
   are no upload or crop controls. Editing a selected search field clears that
   selection and cover, preventing a new query from retaining the wrong artwork.
+  Successful cover loads leave no visible confirmation/year under the field;
+  loading and failure messages remain available. Reserved status height avoids
+  shifting the poster during image loading.
 - A centered download button sits below the poster. It becomes available only
   after a nonblank name and all three selected covers are ready. Only Canvas
   pixels enter the 2106 × 1350 PNG, without form controls or attribution copy.
@@ -358,7 +372,8 @@ entry workflow. No replacement design system or new shipping raster is introduce
   actions for search/cover failures are present. No entrance animation is added;
   inherited reduced-motion behavior remains.
 - Draft storage is separate: IndexedDB `games-of-the-year-v2`. Selected images
-  are cached locally, up to 1600px on the longest edge. Name and poster remain
+  are cached locally, up to 1600px on the longest edge. The storage name is kept
+  when the route moves to the root, preserving search-editor drafts. Name and poster remain
   local; search queries and image requests use external services. The former
   IGDB/privacy footer line was removed at the owner's request; source provenance
   remains documented in `assets/PROVENANCE.md`.

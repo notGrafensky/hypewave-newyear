@@ -1,6 +1,8 @@
-# Editor
+# Retired inline editor — historical context
 
-Mode: Operate. Scope: index.html, styles.css, app.js.
+Mode: Operate. No active route. The manual editor described below was replaced
+by the search editor, which now owns index.html, styles.css and app.js.
+No runnable archive is published. This brief is design history only.
 
 ## Direction contract
 THESIS: сам постер — редактор. Никакой боковой формы, повторных заголовков и счётчиков.
@@ -19,6 +21,10 @@ NICKNAME FIX: лимит 108px относится к стабильной выс
 диапазоном. Й справа от «ОТ» не увеличивает межстрочный зазор.
 Отдельный предел полной
 высоты оставляет место подписи и верхнему отступу; ширина по-прежнему 2026px.
+
+LOGO: по новому запросу пользователя логотип перенесён с правого края в
+горизонтальный центр постера: x1018.36, y1235. Размер 69.28×84.23 и нижний
+отступ сохранены. Изменение одинаково в основном редакторе и `/v2/`.
 
 FORM: seed: none (pinned). «Имя человека и названия игры ... редактировать ... непосредственно на шаблоне»; «Задний фон всего сайта ... #1e1e1e»; «Я обновил шаблон ... карточки ... длинные названия». Figma 4875:12865 прочитан повторно: название 60px, межстрочный шаг 60px, видимая высота первой строки 42px; обложки 885/825/765px для 1/2/3 строк. Padding 15px vertical,13px horizontal,gap12px.
 

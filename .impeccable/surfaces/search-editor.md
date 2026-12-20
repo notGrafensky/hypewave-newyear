@@ -1,8 +1,10 @@
 # Search editor
 
-Mode: Operate. Scope: v2/index.html, v2/styles.css, v2/app.js, v2/poster.mjs.
-Prototype only; original editor workflow remains separate. The nickname
-accent-fitting bug fix applies to both renderers.
+Mode: Operate. Scope: index.html, styles.css, app.js, poster.mjs.
+Current main editor, promoted from `/v2/` by explicit owner request.
+`v2/index.html` is redirect-only. The former manual editor is removed from
+the published implementation; no alternate archive route is provided.
+Earlier prototype-stage statements below are historical development notes.
 
 ## Direction contract
 
@@ -59,3 +61,24 @@ the original inline hit target, not the interline gap.
 Publishing request: remove the visible IGDB/privacy footer line and push the
 prototype for live testing, leaving the original route in place. Source remains
 documented in assets/PROVENANCE.md. Header-spacing review passed; 22 tests pass.
+
+Later cleanup: successful cover loads no longer show confirmation/year text.
+Loading and error states remain; status slots retain their height to avoid
+layout shifts. The existing logo is centered horizontally on the canvas
+(x1018.36, y1235, 69.28×84.23), in both renderers. No logo asset was changed.
+
+## Main-route promotion
+
+The owner authorized publication, making the search editor primary and removing
+access to the former editor on the active site. Root entries now contain only
+the search implementation; legacy HTML/JS/CSS are removed rather than archived.
+`/v2/` redirects to the root, and its old app/styles/renderer bundles are deleted.
+The existing draft key is retained. Root asset paths and local proxy were
+updated; entrypoint query versions avoid stale legacy CSS/JS after deployment.
+Public Git history is not rewritten. Main-route, redirect, missing-bundle and
+asset tests are part of tests/deployment.test.mjs.
+
+Release review: no material blockers; 26/26 tests passed. Desktop and mobile
+captures confirmed the preserved UI. Inherited detector notices about Arial,
+the scoped 20px labels and #555 placeholder are intentional. Existing caches,
+open tabs and public Git history cannot be retroactively revoked.

@@ -3,46 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1e1e1e">
-  <meta name="description" content="Выберите три игры — обложки найдутся автоматически. Скачайте свой постер игр года.">
-  <title>Мои игры года — поиск обложек</title>
-  <link rel="icon" href="../assets/figma/4875-12917.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js"></script>
+  <meta http-equiv="refresh" content="0; url=../">
+  <meta name="robots" content="noindex">
+  <title>Мои игры года — переход</title>
+  <script>window.location.replace(new URL("../", window.location.href).href);</script>
 </head>
 <body>
-  <main>
-    <h1 class="sr-only">Мои игры года — создание постера</h1>
-    <form id="selection" aria-label="Ваше имя и три игры" inert>
-      <label class="person-field" for="person-name">Ваше имя или ник
-        <input id="person-name" name="nickname" maxlength="48" autocomplete="nickname" placeholder="Как подписать постер?" spellcheck="false">
-      </label>
-      <div id="game-fields" class="search-fields"></div>
-    </form>
-    <div class="poster" aria-busy="true">
-      <canvas id="poster" width="2106" height="1350" role="img" aria-label="Предпросмотр подборки из трёх игр.">Постер с вашим именем и тремя играми года.</canvas>
-      <div id="loading" role="status"><span>Загружаем шаблон…</span><button id="retry-template" class="secondary-button" type="button" hidden>Повторить</button></div>
-    </div>
-    <footer class="export-controls">
-      <button id="download" class="primary-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span>Скачать PNG</span></button>
-      <p id="download-hint" class="helper">Введите имя и выберите три игры.</p>
-      <p id="error" class="notice" role="alert"></p>
-      <p id="save-status" class="sr-only" role="status"></p>
-    </footer>
-    <noscript>Для поиска игр и создания постера включите JavaScript.</noscript>
-  </main>
-  <template id="search-template">
-    <div class="search-field">
-      <label></label>
-      <input type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" autocomplete="off" maxlength="80" placeholder="Начните вводить название" spellcheck="false">
-      <div class="search-popover" hidden>
-        <div class="results" role="listbox"></div>
-        <p class="search-message"></p>
-        <button class="retry-search text-button" type="button" hidden>Повторить поиск</button>
-      </div>
-      <p class="field-status helper" role="status"></p>
-      <button class="retry-cover text-button" type="button" hidden>Повторить загрузку обложки</button>
-    </div>
-  </template>
+  <p>Редактор переехал на главную страницу. <a href="../">Открыть редактор</a>.</p>
 </body>
 </html>
