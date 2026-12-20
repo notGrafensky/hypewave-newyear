@@ -1,4 +1,4 @@
-import { createPoster, loadImage } from "./poster.mjs";
+import { createPoster, loadImage } from "./poster.mjs?v=4";
 
 // Keep the existing search-editor draft when promoting this route to the root.
 const API = "https://hypewave-games.grafensky0.workers.dev";

@@ -256,7 +256,7 @@ All coordinates below are canvas pixels, not unscaled application CSS offsets:
 | Covers | x = card x + 13, y = 255; width 628, flexible height |
 | Cover/title gap | 12 |
 | Title box | height = `42 + (line count - 1) × 60`; width 628 |
-| White logo | Horizontally centered: x = `(2106 − 69.28) / 2 = 1018.36`, y = 1235; unchanged 69.28 × 84.23 |
+| White logo | Left-aligned with the first card: x = 40, y = 1235; unchanged 69.28 × 84.23 |
 
 | Title lines | Title-box height | Cover height |
 | --- | --- | --- |
@@ -367,6 +367,10 @@ design system or new shipping raster is introduced. `/v2/` is redirect-only.
 - A centered download button sits below the poster. It becomes available only
   after a nonblank name and all three selected covers are ready. Only Canvas
   pixels enter the 2106 × 1350 PNG, without form controls or attribution copy.
+- Under the PNG hint, the original logo is repeated as a centered link to
+  `https://t.me/hypewave`, opening a new tab. Image width is 36px with its natural
+  aspect ratio; the 52×60px hit area has an 18px top gap and the existing keyboard
+  focus ring. This HTML link does not change the logo inside the exported poster.
 - Arrow keys and Enter select results; Escape, Tab and outside interaction close
   the list. Labels, focus rings, live statuses, empty-search messaging and retry
   actions for search/cover failures are present. No entrance animation is added;

@@ -9,9 +9,9 @@ test("poster preserves intrinsic size and fixed card geometry", () => {
   assert.equal(geometry.cards.height, 969);
 });
 
-test("logo stays bottom-aligned and centered without resizing", () => {
+test("logo aligns with the left edge of the cards without resizing", () => {
   const mark = geometry.logo;
-  assert.equal((geometry.width - mark.width) / 2 + mark.width / 2, 1053);
+  assert.equal(geometry.cards.x, 40);
   assert.deepEqual(mark, { y: 1235, width: 69.28, height: 84.23 });
 });
 

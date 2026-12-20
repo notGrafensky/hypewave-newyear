@@ -8,14 +8,28 @@ const read = path => readFile(new URL(path, root), "utf8");
 test("main route serves only the search editor with fresh entrypoint URLs", async () => {
   const html = await read("index.html");
   assert.ok(html.includes('id="selection"'));
-  assert.ok(html.includes('src="app.js?v=3"'));
-  assert.ok(html.includes('href="styles.css?v=3"'));
+  assert.ok(html.includes('src="app.js?v=4"'));
+  assert.ok(html.includes('href="styles.css?v=4"'));
   assert.ok(!/editor-form|cover-tools|cover-file|game-template/.test(html));
   assert.ok(!html.includes("Поиск и обложки:"));
   const app = await read("app.js");
-  assert.ok(app.includes('from "./poster.mjs"'));
+  assert.ok(app.includes('from "./poster.mjs?v=4"'));
   assert.ok(app.includes('indexedDB.open("games-of-the-year-v2", 1)'));
   assert.ok(!app.includes("Обложка добавлена"));
+});
+
+test("footer repeats the original logo as an accessible external Telegram link", async () => {
+  const html = await read("index.html");
+  const link = html.match(/<a class="brand-link"[^>]*>[\s\S]*?<\/a>/)?.[0];
+  assert.ok(link);
+  assert.ok(link.includes('href="https://t.me/hypewave"'));
+  assert.ok(link.includes('target="_blank"'));
+  assert.ok(link.includes('rel="noopener noreferrer"'));
+  assert.ok(link.includes('aria-label="Hypewave в Telegram'));
+  assert.ok(link.includes('src="assets/figma/4875-12917.png"'));
+  assert.ok(html.indexOf(link) > html.indexOf('id="download-hint"'));
+  assert.ok(html.indexOf(link) > html.indexOf("</canvas>"));
+  assert.ok(html.indexOf(link) < html.indexOf("</footer>"));
 });
 
 test("old v2 URL redirects to the root, without a second editor bundle", async () => {

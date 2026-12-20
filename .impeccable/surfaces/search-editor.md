@@ -82,3 +82,11 @@ Release review: no material blockers; 26/26 tests passed. Desktop and mobile
 captures confirmed the preserved UI. Inherited detector notices about Arial,
 the scoped 20px labels and #555 placeholder are intentional. Existing caches,
 open tabs and public Git history cannot be retroactively revoked.
+
+Footer addition: repeat the original logo below the PNG hint as a centered,
+keyboard-accessible link to https://t.me/hypewave, opening a new tab. Preserve
+the canvas logo and export; reuse the supplied asset without generating imagery.
+
+Latest logo alignment: the poster logo now sits at x40, aligned with the first
+card's left edge, retaining y1235 and 69.28×84.23. The separate HTML Telegram
+logo below the PNG hint remains centered and unchanged.

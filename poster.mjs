@@ -134,7 +134,7 @@ export async function createPoster(canvas) {
     });
     ctx.letterSpacing = "0px";
     const mark = geometry.logo;
-    ctx.drawImage(logo, (geometry.width - mark.width) / 2, mark.y, mark.width, mark.height);
+    ctx.drawImage(logo, geometry.cards.x, mark.y, mark.width, mark.height);
     canvas.setAttribute("aria-label", `Игры года от ${state.name.trim() || "имя человека"}: ${state.games.map((game, i) => `${i + 1}. ${game?.name || "Игра не выбрана"}${images[i] ? "" : ", без обложки"}`).join("; ")}`);
   };
 }
