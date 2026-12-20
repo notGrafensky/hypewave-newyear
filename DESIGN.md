@@ -200,7 +200,7 @@ Errors are textual notices, not a separate red palette. The original blue poster
 Druk is the local CSS family alias for the supplied heavy OTF, not an additional dependency. Both fonts are loaded locally with `font-display: swap`; font synthesis is disabled.
 
 ### Hierarchy
-- **Display:** uppercase poster name; nominal 145px is the maximum before proportional width-and-ink-height fitting within its 2026 × 108px region.
+- **Display:** uppercase poster name; nominal 145px is the maximum, fitted to 2026px width and a stable 108px cap body measured with «Н». Accents do not change that cap-body limit.
 - **Poster kicker:** «ИГРЫ ГОДА ОТ» preserves its nominal 55px size and width-only fitting to 1900px; its lower ink edge follows the name's upper edge with a 10px gap.
 - **Poster title:** uppercase game names at fixed size and tracking. First-line capbox is 42px; each additional line adds one full line-height. Titles wrap at spaces, or by Unicode code point for overlong unbroken words. They do not shrink or receive an ellipsis. Input remains limited to 80 characters.
 - **Title:** crop-panel heading.
@@ -212,7 +212,11 @@ Druk is the local CSS family alias for the supplied heavy OTF, not an additional
 
 **The Font Ownership Rule.** Keep the supplied heavy OTF on poster headings and Gilroy on game titles; do not substitute system fonts in exported artwork.
 
-Canvas text uses alphabetic baselines and Russian-locale uppercase. The entire heading is bottom-anchored to the cards: name ink ends at y = 220, exactly 20px before card tops at y = 240. The caption's ink ends 10px before the name's measured ink top, so both lines move together as the name shrinks. The helper is `header(text, x, bottom, maxWidth, size, maxHeight = Infinity)`; it fits width and optional full ink height, then sets baseline to `bottom - actualBoundingBoxDescent`. Name nominal size is 145, maximum ink height 108; caption nominal size remains 55. HTML name target tracks measured top, height and font size through `--name-top`, `--name-height`, `--name-size`; its input is bottom-aligned even when its minimum hit height is larger. Title wrapping subtracts terminal tracking (1.2px) from Canvas advance width because Figma excludes terminal letter-spacing. Preserve this correction: without it, the two-line reference sample incorrectly wraps to three lines. Focused game titles use Gilroy at `max(16px, calc(60 * var(--u)))`. Mobile fields intentionally switch to readable 16px system type while exported artwork keeps supplied fonts.
+Canvas text uses alphabetic baselines and Russian-locale uppercase. The entire heading is bottom-anchored to the cards: name ink ends at y = 220, exactly 20px before card tops at y = 240. The helper is `header(text, x, bottom, maxWidth, size, maxHeight = Infinity, maxInkHeight = Infinity)`; it fits width and a stable cap-body height measured with «Н», then sets baseline to `bottom - actualBoundingBoxDescent`. Name nominal size is 145, cap-body limit 108; ordinary Й/Ё and round overshoot no longer shrink the entire name.
+
+Caption positioning uses the cap body and only the nickname ink horizontally underneath the caption, with a 10px gap. `captionAnchor` walks grapheme clusters, measures their ink bounds at shaped prefix advances, and raises the caption only for overlapping glyphs. A Й beyond the caption's right edge does not create whitespace between both complete lines; an initial Й or Ё still gets collision clearance. A separate full-ink guard reserves room for the measured 55px caption, its 10px gap and a nominal 12px canvas-top inset; exceptionally tall stacked marks can still reduce the name to avoid clipping. Both renderers use the same rule. HTML name target still follows the complete actual ink through `--name-top`, `--name-height`, `--name-size`; its input is bottom-aligned even when its minimum hit height is larger.
+
+Title wrapping subtracts terminal tracking (1.2px) from Canvas advance width because Figma excludes terminal letter-spacing. Preserve this correction: without it, the two-line reference sample incorrectly wraps to three lines. Focused game titles use Gilroy at `max(16px, calc(60 * var(--u)))`. Mobile fields intentionally switch to readable 16px system type while exported artwork keeps supplied fonts.
 
 ## Layout
 
@@ -234,8 +238,8 @@ All coordinates below are canvas pixels, not unscaled application CSS offsets:
 | Element | Geometry |
 | --- | --- |
 | Background | `(0, 0)`, 2106 × 1350 |
-| Kicker | x = 46, ink bottom = name ink top − 10; maximum width 1900, nominal size 55 |
-| Name | x = 40, ink bottom = card top − 20 = 220; top is dynamic, maximum width 2026 and full ink height 108 |
+| Kicker | x = 46, ink bottom = local nickname ink/cap-body top under caption − 10; maximum width 1900, nominal size 55 |
+| Name | x = 40, ink bottom = card top − 20 = 220; top is dynamic, maximum width 2026 and cap-body height 108, with separate full-header ink guard |
 | Name overlay | x = 40, width 2026; measured top/height, input bottom-aligned |
 | Three cards | x = `40 + i × (654 + 24)`, i = 0, 1, 2; y = 240; 654 × 969 |
 | Card interior | horizontal padding 13, vertical padding 15; 628 × 939 |
@@ -321,3 +325,47 @@ The fixed-resolution canvas is the signature surface. A loading layer covers it 
 - **Don't** replace original artwork with approximate gradients or recreated logos.
 - **Don't** treat local drafts or uploaded covers as a shared online catalog.
 - **Don't** introduce invented hover, motion or selection states as if they were implemented.
+
+## Separate search prototype: `/v2/`
+
+The original inline editor above remains unchanged. This route reuses its
+artwork, typography, palette and canvas geometry; it changes only the content
+entry workflow. No replacement design system or new shipping raster is introduced.
+
+- Four visible fields precede the poster: a full-width name field and three
+  game-search fields in a desktop row. At 700px and below the game fields stack.
+  Their labels are «ПЕРВАЯ ИГРА», «ВТОРАЯ ИГРА» and «ТРЕТЬЯ ИГРА».
+  The page scrolls vertically when needed; the fixed-resolution poster scales
+  proportionally and the application never reflows its three exported cards.
+- Main width is capped at 1040px including 28px side padding; mobile padding
+  is 16px. Form inputs follow the download button: pale `#eee` fill, charcoal
+  text, pill radius 999px, 48px minimum height and 12px × 22px padding.
+  Hover uses `#ccc`, focus uses white with the existing offset focus ring;
+  placeholder text is `#555`, retaining 4.5:1 contrast on hover. Labels use the supplied Druk at 20px/24px,
+  weight 900, uppercase. Editable values retain 16px/22px system text, including
+  the name field, rather than inheriting the label font. Poster fonts remain unchanged.
+- Search results are contextual listboxes with a cover thumbnail, game name and
+  release year. A result must be selected explicitly; the first match is never
+  silently accepted. Games without covers are identified and disabled.
+- Selection automatically fills that title and a centered `cover` image. There
+  are no upload or crop controls. Editing a selected search field clears that
+  selection and cover, preventing a new query from retaining the wrong artwork.
+- A centered download button sits below the poster. It becomes available only
+  after a nonblank name and all three selected covers are ready. Only Canvas
+  pixels enter the 2106 × 1350 PNG, without form controls or attribution copy.
+- Arrow keys and Enter select results; Escape, Tab and outside interaction close
+  the list. Labels, focus rings, live statuses, empty-search messaging and retry
+  actions for search/cover failures are present. No entrance animation is added;
+  inherited reduced-motion behavior remains.
+- Draft storage is separate: IndexedDB `games-of-the-year-v2`. Selected images
+  are cached locally, up to 1600px on the longest edge. Name and poster remain
+  local; search queries and image requests use external services. The former
+  IGDB/privacy footer line was removed at the owner's request; source provenance
+  remains documented in `assets/PROVENANCE.md`.
+
+Verification: rendered desktop, mobile 390px/320px and 844px landscape layouts
+without horizontal overflow; live search, keyboard selection, cover retrieval,
+PNG download and draft restoration checked. Empty search and connection failures
+were simulated, including recovery. Browser checks do not replace physical-device
+or screen-reader testing. Review disposition: **ship local prototype**, not
+authorization to publish or a production-load assessment of the Worker.

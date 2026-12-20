@@ -1,0 +1,61 @@
+# Search editor
+
+Mode: Operate. Scope: v2/index.html, v2/styles.css, v2/app.js, v2/poster.mjs.
+Prototype only; original editor workflow remains separate. The nickname
+accent-fitting bug fix applies to both renderers.
+
+## Direction contract
+
+THESIS: four fields fill the existing poster automatically; no manual image work.
+
+OWN-WORLD: inherit the original blue artwork, charcoal controls, pale download
+button and supplied poster fonts. Inputs now share the download button's pale
+pill shape, charcoal text and hover fill. Labels use uppercase Druk at 20px;
+editable text keeps readable 16px system type.
+
+STORY: enter a nickname, search and select three games, check the poster, download.
+Search leaves the device; nickname and the separate local draft do not.
+
+FIRST VIEWPORT: a compact form above the poster, with a full-width name field
+and three game fields in one row on desktop, stacked on mobile. Search results
+contain a thumbnail, title and release year. Poster below; download directly
+after it. Signature interaction: choosing a result fills its cover and wrapped
+title together without touching the poster.
+
+FORM: seed: none (pinned). User: «оставить только поля с выбором игры по названию
+через поиск (обложка должна подтянуться) и написанием имени пользователя».
+No upload, crop settings, navigation or extra persistent actions. Search failure
+offers retry; games without covers are identified rather than silently substituted.
+
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+
+## Finish evidence
+
+Independent review: **ship local prototype**. No material implementation blockers;
+requested scoped `/v2/` documentation added to DESIGN.md without replacing the
+original system. Detector: no findings. Tests: 17 passed. Browser: real search,
+mouse/keyboard selection, PNG download, draft restoration and failure recovery
+checked; desktop/mobile/landscape inspected without horizontal overflow.
+Existing rasters reused; runtime IGDB imagery recorded in assets/PROVENANCE.md.
+Public testing route: `/v2/`, authorized separately by the owner. Worker global quota protection and physical-device/screen-reader
+verification remain outside this prototype's tested scope.
+
+Pill-field refinement: reviewed desktop/mobile/open-search states. Final scoped
+review approved the change after placeholder contrast was corrected to #555
+on #ccc hover (4.64:1). Arial input text and the documented 20px Druk label
+step are intentional detector notices. No search/render behavior changed.
+
+Labels now read «ПЕРВАЯ ИГРА», «ВТОРАЯ ИГРА», «ТРЕТЬЯ ИГРА».
+Nickname fit uses a stable cap-body reference, not the height of Й/Ё accents.
+Browser regression: ГРАФЕНСКИ and ГРАФЕНСКИЙ both use 145px in both renderers;
+width overflow and exceptional stacked marks still fit within the header.
+
+Caption spacing correction: use only the nickname ink overlapping the caption's
+horizontal range. In ГРАФЕНСКИ / ГРАФЕНСКИЙ the caption now stays at the same
+height; the far-right Й no longer lifts it. Leading Й/Ё and combining accents
+under the caption retain collision clearance. Full nickname ink still controls
+the original inline hit target, not the interline gap.
+
+Publishing request: remove the visible IGDB/privacy footer line and push the
+prototype for live testing, leaving the original route in place. Source remains
+documented in assets/PROVENANCE.md. Header-spacing review passed; 22 tests pass.

@@ -16,3 +16,11 @@ All artwork exported from the user's open Figma document, selected frame
 - Fonts in project root: supplied by user; licensing not verified.
 
 Runtime images uploaded by users stay in their browser's IndexedDB.
+
+The separate `/v2/` prototype reuses the same supplied artwork and fonts.
+Its runtime covers are selected from IGDB search: thumbnails from the fixed
+`images.igdb.com` CDN, original covers through the Cloudflare Worker. Cover
+IDs are retained in the local draft; these images are not bundled in Git.
+The visible footer attribution was removed at the owner's request; the source
+is documented here. API access does not transfer image rights; provider terms
+and rightsholder permissions apply.

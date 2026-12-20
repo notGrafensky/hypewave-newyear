@@ -54,11 +54,14 @@
     ctx.fill();
   }
 
-  function header(text, x, bottom, maxWidth, size, maxHeight = Infinity) {
+  function header(text, x, bottom, maxWidth, size, maxHeight = Infinity, maxInkHeight = Infinity) {
     font(size, "Druk");
     const natural = ctx.measureText(text);
     const inkHeight = natural.actualBoundingBoxAscent + natural.actualBoundingBoxDescent;
-    const scale = Math.min(1, maxWidth / natural.width, maxHeight / inkHeight);
+    // Accents such as Й/Ё must not shrink a name whose width still fits.
+    const cap = ctx.measureText("Н");
+    const capHeight = cap.actualBoundingBoxAscent + cap.actualBoundingBoxDescent;
+    const scale = Math.min(1, maxWidth / natural.width, maxHeight / capHeight, maxInkHeight / inkHeight);
     font(size * scale, "Druk");
     const metrics = ctx.measureText(text);
     const baseline = bottom - metrics.actualBoundingBoxDescent;
@@ -67,8 +70,27 @@
     return {
       top: baseline - metrics.actualBoundingBoxAscent,
       height: metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent,
-      size: size * scale
+      size: size * scale,
+      baseline
     };
+  }
+
+  function captionAnchor(text, x, baseline, captionLeft, captionRight) {
+    // A right-hand accent must not create whitespace above the whole name.
+    let top = baseline - ctx.measureText("Н").actualBoundingBoxAscent;
+    let prefix = "";
+    const clusters = new Intl.Segmenter("ru", { granularity: "grapheme" }).segment(text);
+    for (const { segment } of clusters) {
+      const metrics = ctx.measureText(segment);
+      prefix += segment;
+      const origin = x + ctx.measureText(prefix).width - metrics.width;
+      const left = origin - metrics.actualBoundingBoxLeft;
+      const right = origin + metrics.actualBoundingBoxRight;
+      if (left < captionRight && right > captionLeft) {
+        top = Math.min(top, baseline - metrics.actualBoundingBoxAscent);
+      }
+    }
+    return top;
   }
 
   function layoutCoverControls() {
@@ -133,11 +155,18 @@
     const card = design.cards;
     ctx.clearRect(0, 0, design.width, design.height);
     ctx.drawImage(background, 0, 0, design.width, design.height);
+    font(55, "Druk");
+    const caption = ctx.measureText("ИГРЫ ГОДА ОТ");
+    const captionHeight = caption.actualBoundingBoxAscent + caption.actualBoundingBoxDescent;
+    const nameRoom = card.y - design.header.cardGap - design.header.captionGap - captionHeight - 12;
+    const nameText = (state.name.trim() || "Имя человека").toLocaleUpperCase("ru");
     const name = header(
-      (state.name.trim() || "Имя человека").toLocaleUpperCase("ru"),
-      40, card.y - design.header.cardGap, 2026, 145, design.header.maxNameHeight
+      nameText,
+      40, card.y - design.header.cardGap, 2026, 145, design.header.maxNameHeight, nameRoom
     );
-    header("ИГРЫ ГОДА ОТ", 46, name.top - design.header.captionGap, 1900, 55);
+    const captionTop = captionAnchor(nameText, 40, name.baseline,
+      46 - caption.actualBoundingBoxLeft, 46 + caption.actualBoundingBoxRight);
+    header("ИГРЫ ГОДА ОТ", 46, captionTop - design.header.captionGap, 1900, 55);
     poster.style.setProperty("--name-top", name.top);
     poster.style.setProperty("--name-height", name.height);
     poster.style.setProperty("--name-size", name.size);
