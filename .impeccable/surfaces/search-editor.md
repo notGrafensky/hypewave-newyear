@@ -14,6 +14,8 @@ OWN-WORLD: inherit the original blue artwork, charcoal controls, pale download
 button and supplied poster fonts. Inputs now share the download button's pale
 pill shape, charcoal text and hover fill. Labels use uppercase Druk at 20px;
 editable text keeps readable 16px system type.
+The form opens with a centered two-line Druk greeting:
+«HYPEWAVE ПОЗДРАВЛЯЕТ» / «АНАЛ.ОТДЕЛ С НОВЫМ ГОДОМ!».
 
 STORY: enter a nickname, search and select three games, check the poster, download.
 Search leaves the device; nickname and the separate local draft do not.

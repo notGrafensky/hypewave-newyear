@@ -9,7 +9,9 @@ test("main route serves only the search editor with fresh entrypoint URLs", asyn
   const html = await read("index.html");
   assert.ok(html.includes('id="selection"'));
   assert.ok(html.includes('src="app.js?v=4"'));
-  assert.ok(html.includes('href="styles.css?v=4"'));
+  assert.ok(html.includes('href="styles.css?v=5"'));
+  assert.ok(html.includes('<span>HYPEWAVE ПОЗДРАВЛЯЕТ</span>'));
+  assert.ok(html.includes('<span>АНАЛ.ОТДЕЛ С НОВЫМ ГОДОМ!</span>'));
   assert.ok(!/editor-form|cover-tools|cover-file|game-template/.test(html));
   assert.ok(!html.includes("Поиск и обложки:"));
   const app = await read("app.js");

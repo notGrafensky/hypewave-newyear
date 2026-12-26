@@ -76,6 +76,22 @@ main {
   padding: 28px;
 }
 #selection { --field-label-height: 24px; display: grid; gap: 20px; margin: 0; }
+.greeting {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  margin: 0;
+  color: var(--text);
+  font-family: Druk, sans-serif;
+  font-size: clamp(20px, 2.65vw, 31.5px);
+  font-weight: 900;
+  line-height: .92;
+  letter-spacing: .01em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.greeting span { display: block; }
 #selection label {
   display: grid;
   gap: 8px;
@@ -175,6 +191,7 @@ main {
 @media (max-width: 700px) {
   main { gap: 20px; padding: 20px 16px 28px; }
   #selection { gap: 16px; }
+  .greeting { font-size: clamp(12.5px, 3.7vw, 21px); letter-spacing: 0; }
   .search-fields { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .search-popover { width: 100%; max-width: none; }
 }
