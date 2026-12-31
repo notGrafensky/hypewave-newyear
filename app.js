@@ -101,7 +101,8 @@ function showResults(field, games) {
     year.textContent = `${Number.isInteger(game.year) ? game.year : "Год не указан"}${address ? "" : " · Нет обложки"}`;
     copy.append(title, year);
     option.append(thumb, copy);
-    option.addEventListener("pointerdown", event => event.preventDefault());
+    // Keep mouse focus on the combobox without cancelling native touch gestures.
+    option.addEventListener("mousedown", event => event.preventDefault());
     option.addEventListener("click", () => { if (address) choose(field, game); });
     field.results.append(option);
   });
@@ -266,13 +267,16 @@ for (let index = 0; index < 3; index++) {
   });
   field.retrySearch.addEventListener("click", () => { field.input.focus(); search(field); });
   field.retryCover.addEventListener("click", () => loadCover(field));
-  root.addEventListener("focusout", event => { if (!root.contains(event.relatedTarget)) close(field); });
   document.querySelector("#game-fields").append(fragment);
 }
 
-document.addEventListener("pointerdown", event => {
+// A virtual keyboard can blur the input before the result receives its click.
+// Close only when a pointer or focus actually moves outside the field.
+function closeOutside(event) {
   fields.forEach(field => { if (!field.root.contains(event.target)) close(field); });
-});
+}
+document.addEventListener("pointerdown", closeOutside);
+document.addEventListener("focusin", closeOutside);
 form.addEventListener("submit", event => event.preventDefault());
 person.addEventListener("input", () => { state.name = person.value; update(); });
 
