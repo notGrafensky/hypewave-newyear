@@ -1,4 +1,5 @@
 import { createPoster, loadImage } from "./poster.mjs?v=4";
+import { expand, ranked } from "./search.mjs?v=1";
 
 // Keep the existing search-editor draft when promoting this route to the root.
 const API = "https://hypewave-games.grafensky0.workers.dev";
@@ -12,6 +13,18 @@ const saveStatus = document.querySelector("#save-status");
 const fields = [];
 const state = { name: "", games: [null, null, null] };
 const images = [null, null, null];
+const catalog = new Map();
+const responses = new Map();
+let busyUntil = 0;
+const catalogReady = fetch("./catalog.json?v=1", { signal: AbortSignal.timeout?.(2500) })
+  .then(response => response.json())
+  .then(games => {
+    for (const game of games) {
+      if (Number.isSafeInteger(game.id) && typeof game.name === "string" && coverAddress(game.coverId)) {
+        catalog.set(game.id, game);
+      }
+    }
+  }).catch(() => {}); // A missing index must never disable online search.
 let render, db, saveTimer, exporting = false, restored = false;
 
 function update() {
@@ -53,18 +66,27 @@ function coverAddress(id) {
   return `${API}/cover/${id}`;
 }
 
-async function fetchJSON(url, signal) {
-  const response = await fetch(url, {
+async function fetchJSON(query, signal) {
+  const key = query.toLowerCase();
+  const cached = responses.get(key);
+  if (cached?.until > Date.now()) return cached.games;
+  if (Date.now() < busyUntil) throw new Error("Каталог занят. Попробуйте чуть позже.");
+  const response = await fetch(`${API}/search?q=${encodeURIComponent(query)}`, {
     signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
     credentials: "omit", referrerPolicy: "no-referrer"
   });
+  if (response.status === 429) busyUntil = Date.now() + 5000;
   let data;
   try { data = await response.json(); }
   catch { throw new Error("Каталог вернул некорректный ответ. Повторите поиск позже."); }
   if (!response.ok) throw new Error(data.error?.message || "Поиск недоступен. Повторите позже.");
   if (!Array.isArray(data.games)) throw new Error("Каталог вернул некорректный ответ. Повторите поиск.");
-  return data.games.filter(game => Number.isSafeInteger(game.id) && typeof game.name === "string")
+  const games = data.games.filter(game => Number.isSafeInteger(game.id) && typeof game.name === "string")
     .map(game => ({ id: game.id, name: game.name.slice(0, 80), year: game.year, coverId: game.coverId }));
+  if (responses.size >= 100) responses.delete(responses.keys().next().value);
+  responses.set(key, { games, until: Date.now() + 3600000 });
+  for (const game of games) if (coverAddress(game.coverId) && catalog.size < 1500) catalog.set(game.id, game);
+  return games;
 }
 
 function showResults(field, games) {
@@ -110,7 +132,7 @@ function showResults(field, games) {
   field.status.textContent = games.length ? `Найдено: ${games.length}. Выберите игру по обложке и году.` : "Игры не найдены.";
 }
 
-async function search(field) {
+async function search(field, online = false) {
   clearTimeout(field.timer);
   field.controller?.abort();
   const query = field.input.value.trim();
@@ -122,17 +144,39 @@ async function search(field) {
   field.message.textContent = "Ищем игры…";
   field.retrySearch.hidden = true;
   field.results.setAttribute("aria-busy", "true");
+  field.active = -1;
+  field.input.removeAttribute("aria-activedescendant");
   if (document.activeElement === field.input) open(field);
   field.status.textContent = "Ищем игры…";
+  await catalogReady;
+  if (version !== field.searchVersion) return;
+  const local = ranked(query, catalog.values());
   try {
-    const games = await fetchJSON(`${API}/search?q=${encodeURIComponent(query)}`, field.controller.signal);
+    if (local.length && !online) {
+      showResults(field, local);
+      field.retrySearch.textContent = "Искать во всём каталоге";
+      field.retrySearch.hidden = false;
+      return;
+    }
+    const term = expand(query);
+    const signal = field.controller.signal;
+    let games = await fetchJSON(term, signal);
     if (version !== field.searchVersion) return;
-    showResults(field, games);
+    // Only broaden a successful empty search, never a network or quota error.
+    if (!games.length && term.length >= 5) {
+      const partial = term.split(/\s+/).sort((a, b) => b.length - a.length)[0];
+      const fallback = partial === term ? term.slice(0, -2) : partial;
+      if (fallback.length >= 3) games = ranked(query, await fetchJSON(fallback, signal));
+    }
+    if (version !== field.searchVersion) return;
+    showResults(field, games.length ? ranked(query, games, true) : local);
   } catch (issue) {
     if (version !== field.searchVersion || issue.name === "AbortError") return;
+    if (local.length) showResults(field, local);
     field.message.textContent = issue instanceof TypeError || issue.name === "TimeoutError"
       ? "Нет связи с каталогом. Проверьте интернет и повторите поиск." : issue.message;
     field.status.textContent = field.message.textContent;
+    field.retrySearch.textContent = "Повторить поиск";
     field.retrySearch.hidden = false;
   } finally {
     if (version === field.searchVersion) field.results.setAttribute("aria-busy", "false");
@@ -169,11 +213,22 @@ async function loadCover(field, storedImage) {
     if (!source) {
       const address = coverAddress(game.coverId);
       if (!address) throw new Error("У этой игры нет обложки. Выберите другую игру.");
-      const response = await fetch(address, {
-        signal: AbortSignal.any([field.coverController.signal, AbortSignal.timeout(15_000)]),
-        credentials: "omit", referrerPolicy: "no-referrer"
+      const signal = field.coverController.signal;
+      const options = { credentials: "omit", referrerPolicy: "no-referrer" };
+      // The image CDN supports CORS; use the Worker only as a fallback.
+      const cdn = `https://images.igdb.com/igdb/image/upload/t_original/${game.coverId}.jpg`;
+      let response = await fetch(cdn, {
+        ...options, signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)])
+      }).catch(() => null);
+      signal.throwIfAborted();
+      if (!response?.ok) response = await fetch(address, {
+        ...options, signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)])
       });
       if (!response.ok) throw new Error("Не удалось загрузить обложку. Повторите попытку.");
+      if (Number(response.headers.get("Content-Length")) > 8 * 1024 * 1024) {
+        await response.body?.cancel();
+        throw new Error("Обложка слишком большая. Выберите другую игру.");
+      }
       const blob = await response.blob();
       if (!["image/jpeg", "image/png", "image/webp"].includes(blob.type) || blob.size > 8 * 1024 * 1024) {
         throw new Error("Неподдерживаемая обложка. Выберите другую игру.");
@@ -240,7 +295,7 @@ for (let index = 0; index < 3; index++) {
     images[index] = null;
     close(field);
     update();
-    if (Array.from(field.input.value.trim()).length >= 2) field.timer = setTimeout(() => search(field), 450);
+    if (Array.from(field.input.value.trim()).length >= 2) field.timer = setTimeout(() => search(field), 550);
   });
   field.input.addEventListener("focus", () => {
     if (field.games.length && !state.games[index]) open(field);
@@ -254,7 +309,7 @@ for (let index = 0; index < 3; index++) {
       if (!field.popover.hidden && field.active >= 0) {
         const game = field.games[field.active];
         if (coverAddress(game.coverId)) choose(field, game);
-      } else if (!state.games[index]) search(field);
+      } else if (!state.games[index]) search(field, !field.popover.hidden && !field.retrySearch.hidden);
     }
     if ((event.key === "ArrowDown" || event.key === "ArrowUp") && field.games.length) {
       event.preventDefault();
@@ -265,7 +320,7 @@ for (let index = 0; index < 3; index++) {
         : (field.active + direction + field.games.length) % field.games.length);
     }
   });
-  field.retrySearch.addEventListener("click", () => { field.input.focus(); search(field); });
+  field.retrySearch.addEventListener("click", () => { field.input.focus(); search(field, true); });
   field.retryCover.addEventListener("click", () => loadCover(field));
   document.querySelector("#game-fields").append(fragment);
 }

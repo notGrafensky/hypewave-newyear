@@ -8,7 +8,7 @@ const read = path => readFile(new URL(path, root), "utf8");
 test("main route serves only the search editor with fresh entrypoint URLs", async () => {
   const html = await read("index.html");
   assert.ok(html.includes('id="selection"'));
-  assert.ok(html.includes('src="app.js?v=5"'));
+  assert.ok(html.includes('src="app.js?v=6"'));
   assert.ok(html.includes('href="styles.css?v=5"'));
   assert.ok(html.includes('<span>HYPEWAVE ПОЗДРАВЛЯЕТ</span>'));
   assert.ok(html.includes('<span>АНАЛ.ОТДЕЛ С НОВЫМ ГОДОМ!</span>'));

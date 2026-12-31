@@ -9,7 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const upstream = "https://hypewave-games.grafensky0.workers.dev";
 const types = {
   ".html": "text/html; charset=utf-8", ".css": "text/css",
-  ".js": "text/javascript", ".mjs": "text/javascript",
+  ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json",
   ".png": "image/png", ".ttf": "font/ttf", ".otf": "font/otf"
 };
 createServer(async (request, response) => {

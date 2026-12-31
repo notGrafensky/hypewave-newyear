@@ -18,8 +18,9 @@ All artwork exported from the user's open Figma document, selected frame
 Runtime images uploaded by users stay in their browser's IndexedDB.
 
 The search editor, promoted from `/v2/` to the root, reuses the supplied artwork and fonts.
-Its runtime covers are selected from IGDB search: thumbnails from the fixed
-`images.igdb.com` CDN, original covers through the Cloudflare Worker. Cover
+`catalog.json` is a selection of IGDB metadata retrieved via `scripts/catalog.mjs`.
+Thumbnails and original covers come from the fixed `images.igdb.com` CDN,
+with the Cloudflare Worker as a fallback for original covers. Cover
 IDs are retained in the local draft; these images are not bundled in Git.
 The visible footer attribution was removed at the owner's request; the source
 is documented here. API access does not transfer image rights; provider terms
