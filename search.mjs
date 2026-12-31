@@ -1,4 +1,7 @@
 const aliases = new Map([
+  ["ac black flag resynced", "assassin's creed black flag resynced"],
+  ["ac black flag", "assassin's creed black flag"],
+  ["ассасин крид черный флаг", "assassin's creed black flag"],
   ["re 9", "resident evil requiem"], ["resident evil 9", "resident evil requiem"],
   ["форза 6", "forza horizon 6"], ["fh 6", "forza horizon 6"],
   ["гта", "grand theft auto"], ["gta", "grand theft auto"],
@@ -54,16 +57,22 @@ function distance(a, b, limit) {
   return prev[b.length];
 }
 
+const keys = new WeakMap();
 export function ranked(query, games, includeOthers = false) {
   const key = keyOf(expand(query));
+  const numbers = key.match(/\d+/g)?.join();
   const limit = key.length >= 8 ? 2 : key.length >= 4 ? 1 : 0;
   const matches = [];
   for (const game of games) {
-    const name = keyOf(game.name);
+    let name = keys.get(game);
+    if (name === undefined) {
+      name = keyOf(game.name);
+      keys.set(game, name);
+    }
     let score = Infinity;
     if (key && name === key) score = 0;
     else if (key.length >= 2 && name.includes(key)) score = name.startsWith(key) ? 3 : 4;
-    else if (limit && name.match(/\d+/g)?.join() === key.match(/\d+/g)?.join()) {
+    else if (limit && Math.abs(name.length - key.length) <= limit && name.match(/\d+/g)?.join() === numbers) {
       const edits = distance(key, name, limit);
       if (edits <= limit) score = edits;
     }

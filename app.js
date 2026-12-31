@@ -1,5 +1,6 @@
 import { createPoster, loadImage } from "./poster.mjs?v=4";
-import { expand, ranked } from "./search.mjs?v=1";
+import { expand, ranked } from "./search.mjs?v=2";
+import { request } from "./requests.mjs";
 
 // Keep the existing search-editor draft when promoting this route to the root.
 const API = "https://hypewave-games.grafensky0.workers.dev";
@@ -16,15 +17,18 @@ const images = [null, null, null];
 const catalog = new Map();
 const responses = new Map();
 let busyUntil = 0;
-const catalogReady = fetch("./catalog.json?v=1", { signal: AbortSignal.timeout?.(2500) })
-  .then(response => response.json())
-  .then(games => {
-    for (const game of games) {
-      if (Number.isSafeInteger(game.id) && typeof game.name === "string" && coverAddress(game.coverId)) {
-        catalog.set(game.id, game);
-      }
+async function loadIndex(path) {
+  const games = await request(path, null, 15000, response => response.json());
+  for (const row of games) {
+    const game = Array.isArray(row) ? { id: row[0], name: row[1], year: row[3] ?? 2026, coverId: row[2] } : row;
+    if (Number.isSafeInteger(game.id) && typeof game.name === "string" && coverAddress(game.coverId)) {
+      catalog.set(game.id, game);
     }
-  }).catch(() => {}); // A missing index must never disable online search.
+  }
+}
+const catalogReady = Promise.allSettled([
+  loadIndex("./catalog.json?v=1"), loadIndex("./games-2026.json?v=1"), loadIndex("./games-popular.json?v=1")
+]);
 let render, db, saveTimer, exporting = false, restored = false;
 
 function update() {
@@ -71,21 +75,19 @@ async function fetchJSON(query, signal) {
   const cached = responses.get(key);
   if (cached?.until > Date.now()) return cached.games;
   if (Date.now() < busyUntil) throw new Error("Каталог занят. Попробуйте чуть позже.");
-  const response = await fetch(`${API}/search?q=${encodeURIComponent(query)}`, {
-    signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
-    credentials: "omit", referrerPolicy: "no-referrer"
+  const data = await request(`${API}/search?q=${encodeURIComponent(query)}`, signal, 15000, async response => {
+    if (response.status === 429 || response.status >= 500) busyUntil = Date.now() + 5000;
+    if (response.status >= 500) throw new Error("Онлайн-каталог временно недоступен. Попробуйте другое название из локальной базы.");
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error?.message || "Поиск недоступен. Повторите позже.");
+    return result;
   });
-  if (response.status === 429) busyUntil = Date.now() + 5000;
-  let data;
-  try { data = await response.json(); }
-  catch { throw new Error("Каталог вернул некорректный ответ. Повторите поиск позже."); }
-  if (!response.ok) throw new Error(data.error?.message || "Поиск недоступен. Повторите позже.");
   if (!Array.isArray(data.games)) throw new Error("Каталог вернул некорректный ответ. Повторите поиск.");
   const games = data.games.filter(game => Number.isSafeInteger(game.id) && typeof game.name === "string")
     .map(game => ({ id: game.id, name: game.name.slice(0, 80), year: game.year, coverId: game.coverId }));
   if (responses.size >= 100) responses.delete(responses.keys().next().value);
   responses.set(key, { games, until: Date.now() + 3600000 });
-  for (const game of games) if (coverAddress(game.coverId) && catalog.size < 1500) catalog.set(game.id, game);
+  for (const game of games) if (coverAddress(game.coverId)) catalog.set(game.id, game);
   return games;
 }
 
@@ -184,6 +186,8 @@ async function search(field, online = false) {
 }
 
 async function choose(field, game) {
+  // Keep the existing poster and draft limit even for unusually long edition names.
+  if (game.name.length > 80) game = { ...game, name: game.name.slice(0, 79).trimEnd() + "…" };
   const index = field.index;
   field.controller?.abort();
   field.searchVersion++;
@@ -214,22 +218,20 @@ async function loadCover(field, storedImage) {
       const address = coverAddress(game.coverId);
       if (!address) throw new Error("У этой игры нет обложки. Выберите другую игру.");
       const signal = field.coverController.signal;
-      const options = { credentials: "omit", referrerPolicy: "no-referrer" };
       // The image CDN supports CORS; use the Worker only as a fallback.
       const cdn = `https://images.igdb.com/igdb/image/upload/t_original/${game.coverId}.jpg`;
-      let response = await fetch(cdn, {
-        ...options, signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)])
-      }).catch(() => null);
-      signal.throwIfAborted();
-      if (!response?.ok) response = await fetch(address, {
-        ...options, signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)])
-      });
-      if (!response.ok) throw new Error("Не удалось загрузить обложку. Повторите попытку.");
-      if (Number(response.headers.get("Content-Length")) > 8 * 1024 * 1024) {
-        await response.body?.cancel();
-        throw new Error("Обложка слишком большая. Выберите другую игру.");
+      async function readCover(response) {
+        if (!response.ok) throw new Error("Не удалось загрузить обложку. Повторите попытку.");
+        if (Number(response.headers.get("Content-Length")) > 8 * 1024 * 1024) {
+          await response.body?.cancel();
+          throw new Error("Обложка слишком большая. Выберите другую игру.");
+        }
+        return response.blob();
       }
-      const blob = await response.blob();
+      const blob = await request(cdn, signal, 10000, readCover).catch(issue => {
+        if (signal.aborted) throw issue;
+        return request(address, signal, 15000, readCover);
+      });
       if (!["image/jpeg", "image/png", "image/webp"].includes(blob.type) || blob.size > 8 * 1024 * 1024) {
         throw new Error("Неподдерживаемая обложка. Выберите другую игру.");
       }

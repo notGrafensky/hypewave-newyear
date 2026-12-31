@@ -5,6 +5,26 @@ import { ranked, expand } from "../search.mjs";
 
 const catalog = JSON.parse(await readFile(new URL("../catalog.json", import.meta.url), "utf8"));
 
+test("annual and popular indexes work without online search", async () => {
+  const games = [];
+  for (const file of ["games-2026.json", "games-popular.json"]) {
+    const rows = JSON.parse(await readFile(new URL("../" + file, import.meta.url), "utf8"));
+    assert.ok(rows.length > (file === "games-2026.json" ? 26000 : 7000));
+    let previous = 0;
+    for (const [id, name, coverId, year = 2026] of rows) {
+      assert.ok(Number.isSafeInteger(id) && id > previous && typeof name === "string");
+      previous = id;
+      if (!coverId) continue;
+      assert.match(coverId, /^[a-zA-Z0-9_-]{1,80}$/);
+      games.push({id, name, coverId, year});
+    }
+  }
+  for (const query of ["assassin's creed black flag resynced", "AC Black Flag Resynced"]) {
+    assert.equal(ranked(query, games)[0].id, 337738);
+  }
+  assert.equal(ranked("Disco Elysium", games)[0].name, "Disco Elysium");
+});
+
 test("the local index contains unique selectable games, including 2026 releases", () => {
   assert.ok(catalog.some(game => game.year === 2026));
   assert.equal(new Set(catalog.map(game => game.id)).size, catalog.length);

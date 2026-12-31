@@ -19,6 +19,9 @@ Runtime images uploaded by users stay in their browser's IndexedDB.
 
 The search editor, promoted from `/v2/` to the root, reuses the supplied artwork and fonts.
 `catalog.json` is a selection of IGDB metadata retrieved via `scripts/catalog.mjs`.
+`games-2026.json` and `games-popular.json` are local search indexes from the
+[IGDB API](https://api-docs.igdb.com/) via `scripts/year.mjs`. Each row contains
+the IGDB game ID, name and optional image ID; earlier releases also include year.
 Thumbnails and original covers come from the fixed `images.igdb.com` CDN,
 with the Cloudflare Worker as a fallback for original covers. Cover
 IDs are retained in the local draft; these images are not bundled in Git.
