@@ -1,5 +1,5 @@
 import { createPoster, loadImage } from "./poster.mjs?v=4";
-import { expand, ranked } from "./search.mjs?v=2";
+import { expand, ranked } from "./search.mjs?v=3";
 import { request } from "./requests.mjs";
 
 // Keep the existing search-editor draft when promoting this route to the root.

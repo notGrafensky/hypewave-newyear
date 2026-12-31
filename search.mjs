@@ -58,7 +58,12 @@ function distance(a, b, limit) {
 }
 
 const keys = new WeakMap();
+// Promote the base game for these short queries without filtering out other titles.
+const preferredGames = new Map([
+  ["blood", 282831], ["the blood", 282831], ["the blood of", 282831]
+]);
 export function ranked(query, games, includeOthers = false) {
+  const preferredId = preferredGames.get(clean(query));
   const key = keyOf(expand(query));
   const numbers = key.match(/\d+/g)?.join();
   const limit = key.length >= 8 ? 2 : key.length >= 4 ? 1 : 0;
@@ -70,7 +75,8 @@ export function ranked(query, games, includeOthers = false) {
       keys.set(game, name);
     }
     let score = Infinity;
-    if (key && name === key) score = 0;
+    if (preferredId && game.id === preferredId) score = -1;
+    else if (key && name === key) score = 0;
     else if (key.length >= 2 && name.includes(key)) score = name.startsWith(key) ? 3 : 4;
     else if (limit && Math.abs(name.length - key.length) <= limit && name.match(/\d+/g)?.join() === numbers) {
       const edits = distance(key, name, limit);

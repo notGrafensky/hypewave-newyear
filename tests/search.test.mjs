@@ -23,6 +23,12 @@ test("annual and popular indexes work without online search", async () => {
     assert.equal(ranked(query, games)[0].id, 337738);
   }
   assert.equal(ranked("Disco Elysium", games)[0].name, "Disco Elysium");
+  for (const query of ["blood", "the blood", "the blood of", "  THE   Blood  "]) {
+    const results = ranked(query, games);
+    assert.equal(results[0].name, "The Blood of Dawnwalker");
+    assert.ok(results.length > 1 && results.length <= 8);
+  }
+  assert.equal(ranked("Bloodborne", games)[0].name, "Bloodborne");
 });
 
 test("the local index contains unique selectable games, including 2026 releases", () => {
